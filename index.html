@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Registration</title>
+    <style>
+        body { font-family: Arial; display: flex; justify-content: center; padding: 50px; background: #f4f4f9; }
+        .form-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 400px; }
+        input, select, button { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { background: #4285F4; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Register for Event</h2>
+        <form id="regForm">
+            <input type="text" id="fullName" placeholder="Full Name" required> <input type="email" id="email" placeholder="College Email" required>
+            <input type="text" id="studentId" placeholder="Student ID" required>
+            <select id="event">
+                <option value="Tech Fest">Tech Fest</option> <option value="Cultural Event">Cultural Event</option>
+                <option value="Workshop">Workshop</option>
+            </select>
+            <button type="submit">Submit Registration</button>
+        </form>
+        <p id="msg"></p>
+    </div>
+
+    <script>
+        document.getElementById('regForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                studentId: document.getElementById('studentId').value,
+                event: document.getElementById('event').value
+            };
+
+            const response = await fetch('http://localhost:5000/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            document.getElementById('msg').innerText = result.message || result.error;
+            if(response.ok) e.target.reset();
+        });
+    </script>
+</body>
+</html>
